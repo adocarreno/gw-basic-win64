@@ -1,0 +1,11 @@
+10 PRINT "p"
+SAVE "P",A
+SAVE "T"
+PRINT "abc";:MERGE "P"
+PRINT "abc";:LOAD "P"
+PRINT "abc";:LOAD "T"
+NEW
+20 PRINT "abc",
+30 MERGE "P"
+RUN
+PRINT "z"

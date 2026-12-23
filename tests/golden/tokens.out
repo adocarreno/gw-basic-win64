@@ -1,0 +1,137 @@
+Ok
+10 goto 100:gosub 200:if a then 300 else 400
+20 print"hi";:? x.y$,z%:rem comment: with "stuff" here
+30 ' remark at start
+40 a=1:'trailing
+50 data hello, "a:b", 12:print 5
+60 go to 100
+70 gosub 200:gosub200
+80 forindex=1to10:nexti
+90 for i=1 to 10 step 2:next i
+100 x=&HFF+&o17+&17+1.5e10+1d5+100000+32767+32768+255+256+9+10+.5+1!+2#+3%
+110 if a=b and c<>d or not e xor f eqv g imp h then print else stop
+120 while a>b:wend
+130 on x goto 100,200,300:on x gosub 100,200
+140 def fna(x)=x*2:print fna(3):print fn a(3)
+150 a$=left$(b$,3)+mid$(c$,2)+string$(3,"*")+chr$(65)+space$(5)
+160 print using "##.#";a:lprint x:locate 1,1:color 7,0
+170 print tab(10);spc(5);"x":width 80
+180 open "x" for input as #1:close:field #1,5 as a$
+190 defint a-z:defstr s:option base 1
+200 on error goto 100:resume next:resume 100:error 5
+210 print timer,date$,time$,erdev,inkey$
+220 x=a\b mod c^d
+230 randomize timer:poke 1,2:x=peek(1):x=varptr(a)
+240 delete 10-20:renum 100,10,5:auto 10,5:list 10-:edit 10
+250 tron:troff:swap a,b:erase a:clear ,1000:run 100
+260 GO SUB 100
+270 GOTO100
+280 PRINT A;B;"C";D
+290 IFA=1THENPRINTB
+300 a.b=1:printer=2:tofu=3:format=4
+310 print a%,b!,c#,d$
+320 line input "x";a$:input "y",b:input;c
+330 write 1,2:mid$(a$,1,2)="x":get #1:put #1
+340 cls:beep:sound 1,2:play "abc":draw "u":circle(1,1),5:paint(1,1)
+350 x=cvi(a$)+cvs(b$)+cvd(c$):a$=mki$(1)+mks$(1)+mkd$(1)
+360 system:kill "x":name "a" as "b":files:reset:chain "x":common a
+370 print	"tab	inside"
+380    print "leading spaces"
+390print"nospace"
+400 a=1e5:b=1e-5:c=123456789:d=1.234567890123:e=1e38:f=.1
+410 return 100:restore 50:read a,b
+420 if a then if b then 100 else 200 else 300
+430 print "unterminated
+440 a = b   c
+450 def usr0=100:x=usr0(1):def seg=&hb800:call x(a)
+460 x=erl:y=err:if erl=100 then resume 200
+470 pset(1,2):preset(3,4):line(1,1)-(2,2):screen 1:key off
+480 llist:merge "x":load "y",r:save "z",a:bload "q":bsave "q",1,2
+490 PRINT 1.0 2.50 0.1 00012 1e+05
+500 else 100
+list
+10 GOTO 100:GOSUB 200:IF A THEN 300 ELSE 400
+20 PRINT"hi";:PRINT X.Y$,Z%:REM comment: with "stuff" here
+30 ' remark at start
+40 A=1:'trailing
+50 DATA hello, "a:b", 12:PRINT 5
+60 GOTO 100
+70 GOSUB 200:GOSUB200
+80 FORINDEX=1TO10:NEXTI
+90 FOR I=1 TO 10 STEP 2:NEXT I
+100 X=&HFF+&O17+&O17+1.5E+10+100000#+100000!+32767+32768!+255+256+9+10+.5+1!+2#+3
+110 IF A=B AND C<>D OR NOT E XOR F EQV G IMP H THEN PRINT ELSE STOP
+120 WHILE A>B:WEND
+130 ON X GOTO 100,200,300:ON X GOSUB 100,200
+140 DEF FNA(X)=X*2:PRINT FNA(3):PRINT FN A(3)
+150 A$=LEFT$(B$,3)+MID$(C$,2)+STRING$(3,"*")+CHR$(65)+SPACE$(5)
+160 PRINT USING "##.#";A:LPRINT X:LOCATE 1,1:COLOR 7,0
+170 PRINT TAB(10);SPC(5);"x":WIDTH 80
+180 OPEN "x" FOR INPUT AS #1:CLOSE:FIELD #1,5 AS A$
+190 DEFINT A-Z:DEFSTR S:OPTION BASE 1
+200 ON ERROR GOTO 100:RESUME NEXT:RESUME 100:ERROR 5
+210 PRINT TIMER,DATE$,TIME$,ERDEV,INKEY$
+220 X=A\B MOD C^D
+230 RANDOMIZE TIMER:POKE 1,2:X=PEEK(1):X=VARPTR(A)
+240 DELETE 10-20:RENUM 100,10,5:AUTO 10,5:LIST 10-:EDIT 10
+250 TRON:TROFF:SWAP A,B:ERASE A:CLEAR ,1000:RUN 100
+260 GOSUB 100
+270 GOTO100
+280 PRINT A;B;"C";D
+290 IFA=1THENPRINTB
+300 A.B=1:PRINTER=2:TOFU=3:FORMAT=4
+310 PRINT A%,B!,C#,D$
+320 LINE INPUT "x";A$:INPUT "y",B:INPUT;C
+330 WRITE 1,2:MID$(A$,1,2)="x":GET #1:PUT #1
+340 CLS:BEEP:SOUND 1,2:PLAY "abc":DRAW "u":CIRCLE(1,1),5:PAINT(1,1)
+350 X=CVI(A$)+CVS(B$)+CVD(C$):A$=MKI$(1)+MKS$(1)+MKD$(1)
+360 SYSTEM:KILL "x":NAME "a" AS "b":FILES:RESET:CHAIN "x":COMMON A
+370 PRINT	"tab	inside"
+380    PRINT "leading spaces"
+390 PRINT"nospace"
+400 A=100000!:B=.00001:C=123456789#:D=1.234567890123#:E=9.999999E+37:F=.1
+410 RETURN 100:RESTORE 50:READ A,B
+420 IF A THEN IF B THEN 100 ELSE 200 ELSE 300
+430 PRINT "unterminated
+440 A = B   C
+450 DEF USR0=100:X=USR0(1):DEF SEG=&HB800:CALL X(A)
+460 X=ERL:Y=ERR:IF ERL=100 THEN RESUME 200
+470 PSET(1,2):PRESET(3,4):LINE(1,1)-(2,2):SCREEN 1:KEY OFF
+480 LLIST:MERGE "x":LOAD "y",R:SAVE "z",A:BLOAD "q":BSAVE "q",1,2
+490 PRINT 1.02.510001.21
+500 ELSE 100
+Ok
+list 100-200
+100 X=&HFF+&O17+&O17+1.5E+10+100000#+100000!+32767+32768!+255+256+9+10+.5+1!+2#+3
+110 IF A=B AND C<>D OR NOT E XOR F EQV G IMP H THEN PRINT ELSE STOP
+120 WHILE A>B:WEND
+130 ON X GOTO 100,200,300:ON X GOSUB 100,200
+140 DEF FNA(X)=X*2:PRINT FNA(3):PRINT FN A(3)
+150 A$=LEFT$(B$,3)+MID$(C$,2)+STRING$(3,"*")+CHR$(65)+SPACE$(5)
+160 PRINT USING "##.#";A:LPRINT X:LOCATE 1,1:COLOR 7,0
+170 PRINT TAB(10);SPC(5);"x":WIDTH 80
+180 OPEN "x" FOR INPUT AS #1:CLOSE:FIELD #1,5 AS A$
+190 DEFINT A-Z:DEFSTR S:OPTION BASE 1
+200 ON ERROR GOTO 100:RESUME NEXT:RESUME 100:ERROR 5
+Ok
+list -50
+10 GOTO 100:GOSUB 200:IF A THEN 300 ELSE 400
+20 PRINT"hi";:PRINT X.Y$,Z%:REM comment: with "stuff" here
+30 ' remark at start
+40 A=1:'trailing
+50 DATA hello, "a:b", 12:PRINT 5
+Ok
+list 450-
+450 DEF USR0=100:X=USR0(1):DEF SEG=&HB800:CALL X(A)
+460 X=ERL:Y=ERR:IF ERL=100 THEN RESUME 200
+470 PSET(1,2):PRESET(3,4):LINE(1,1)-(2,2):SCREEN 1:KEY OFF
+480 LLIST:MERGE "x":LOAD "y",R:SAVE "z",A:BLOAD "q":BSAVE "q",1,2
+490 PRINT 1.02.510001.21
+500 ELSE 100
+Ok
+list 30
+30 ' remark at start
+Ok
+list .
+30 ' remark at start
+Ok

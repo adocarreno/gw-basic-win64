@@ -1,0 +1,61 @@
+10 INPUT A:PRINT A
+20 INPUT "Name";N$:PRINT "Hi ";N$
+30 INPUT "No mark: ",X,Y$:PRINT X;Y$
+40 LINE INPUT "Line: ";L$:PRINT L$
+50 INPUT A%,B#,C$:PRINT A%;B#;C$
+60 INPUT;Z:PRINT Z
+70 DIM Q(5):INPUT I,Q(I):PRINT I;Q(I)
+RUN
+12
+Bob Smith
+5, hello there  
+  a, "quoted" line 
+7,1.23456789012,"with, comma"
+9
+3,44
+RUN
+abc
+1,2
+1
+
+  "Ann"  
+5
+5,6,7
+6,six
+raw
+99999,2,x
+3,4,five:six
+1e5
+2,3
+INPUT Q
+4
+10 INPUT "a";A,B
+RUN
+,
+1,
+2,3
+10 INPUT A$,B$
+RUN
+,
+"a"b,c
+"a" , "b" 
+PRINT A$;"|";B$
+10 RANDOMIZE:PRINT RND
+RUN
+5
+RUN
+x
+40000
+-7
+10 RANDOMIZE 5:PRINT RND:RANDOMIZE 5:PRINT RND;RND(0);RND(-3);RND(1)
+RUN
+10 READ A$,B,C:PRINT A$;B;C:READ D$:PRINT D$
+20 DATA  spaced out  ,  5 , -3E2
+30 DATA "q""uote",1:PRINT "not data"
+RUN
+20 DATA x,y,2
+RUN
+10 LINE INPUT A
+RUN
+10 INPUT #1,A
+RUN

@@ -1,0 +1,10 @@
+10 PRINT "old"
+30 PRINT "keep"
+AUTO
+PRINT 1
+GOTO 10
+
+
+PRINT 5
+  PRINT "sp"
+10 FOO

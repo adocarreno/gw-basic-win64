@@ -1,0 +1,118 @@
+Ok
+10 INPUT A:PRINT A
+20 INPUT "Name";N$:PRINT "Hi ";N$
+30 INPUT "No mark: ",X,Y$:PRINT X;Y$
+40 LINE INPUT "Line: ";L$:PRINT L$
+50 INPUT A%,B#,C$:PRINT A%;B#;C$
+60 INPUT;Z:PRINT Z
+70 DIM Q(5):INPUT I,Q(I):PRINT I;Q(I)
+RUN
+? 12
+ 12 
+Name? Bob Smith
+Hi Bob Smith
+No mark: 5, hello there  
+ 5 hello there
+Line:   a, "quoted" line 
+  a, "quoted" line 
+? 7,1.23456789012,"with, comma"
+ 7  1.23456789012 with, comma
+? 9
+ 9 
+? 3,44
+ 3  44 
+Ok
+RUN
+? abc
+?Redo from start
+? 1,2
+?Redo from start
+? 1
+ 1 
+Name? 
+Hi 
+No mark:   "Ann"  
+?Redo from start
+No mark: 5
+?Redo from start
+No mark: 5,6,7
+?Redo from start
+No mark: 6,six
+ 6 six
+Line: raw
+raw
+? 99999,2,x
+Overflow in 50
+Ok
+3,4,five:six
+1e5
+2,3
+INPUT Q
+? 4
+Ok
+10 INPUT "a";A,B
+RUN
+Syntax error in 1
+Ok
+,
+Syntax error
+Ok
+1,
+2,3
+10 INPUT A$,B$
+RUN
+Syntax error in 1
+Ok
+,
+Syntax error
+Ok
+"a"b,c
+Syntax error
+Ok
+"a" , "b" 
+Syntax error
+Ok
+PRINT A$;"|";B$
+|
+Ok
+10 RANDOMIZE:PRINT RND
+RUN
+Syntax error in 1
+Ok
+5
+Undefined line number
+Ok
+RUN
+Syntax error in 1
+Ok
+x
+Syntax error
+Ok
+40000
+Undefined line number
+Ok
+-7
+Syntax error
+Ok
+10 RANDOMIZE 5:PRINT RND:RANDOMIZE 5:PRINT RND;RND(0);RND(-3);RND(1)
+RUN
+Syntax error in 1
+Ok
+10 READ A$,B,C:PRINT A$;B;C:READ D$:PRINT D$
+20 DATA  spaced out  ,  5 , -3E2
+30 DATA "q""uote",1:PRINT "not data"
+RUN
+Syntax error in 1
+Ok
+20 DATA x,y,2
+RUN
+Syntax error in 1
+Ok
+10 LINE INPUT A
+RUN
+Syntax error in 1
+Ok
+10 INPUT #1,A
+RUN
+Syntax error in 1
+Ok

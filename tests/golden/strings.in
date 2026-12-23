@@ -1,0 +1,35 @@
+A$="Hello, World":PRINT LEN(A$);LEFT$(A$,5);"|";RIGHT$(A$,5);"|";MID$(A$,8,3);"|";MID$(A$,8)
+PRINT LEFT$(A$,0);RIGHT$(A$,0);MID$(A$,50);"|";LEFT$(A$,99);"|";RIGHT$(A$,99);MID$(A$,12,5)
+PRINT INSTR(A$,"o");INSTR(6,A$,"o");INSTR(A$,"zz");INSTR(A$,"");INSTR(20,A$,"o");INSTR("","a");INSTR("","");INSTR(A$,A$)
+PRINT INSTR(3,A$,"")
+PRINT ASC("A");CHR$(66);STR$(5);STR$(-5);STR$(1.5);VAL("12.5abc");VAL("abc");VAL("  -3e2");VAL("&HFF");VAL("&O17");VAL("1 2 3")
+PRINT HEX$(255);" ";OCT$(8);" ";HEX$(-1);" ";HEX$(65535);" ";HEX$(0);HEX$(40000)
+PRINT SPACE$(3);"x";STRING$(3,65);STRING$(4,"bc");"|"
+MID$(A$,1,5)="HOWDY AND MORE":PRINT A$
+MID$(A$,10)="xyzzy":PRINT A$
+MID$(A$,13)="q"
+MID$(A$,2,0)="q":PRINT A$
+B$=A$:MID$(B$,1)="J":PRINT A$;B$
+PRINT "a"+"b"+"c"="abc";"b">"a";"a"<"aa";""="";"Z"<"a"
+10 A$="literal":B$=A$:MID$(A$,1,1)="L":PRINT A$,B$
+20 FOR I=1 TO 200:C$=C$+"x":D$=C$:NEXT:PRINT LEN(C$);LEN(D$);FRE("")
+30 DIM Q$(20):FOR I=0 TO 20:Q$(I)=STR$(I)+C$:NEXT:PRINT LEN(Q$(20));FRE(0);FRE("");LEFT$(Q$(7),5)
+40 FOR K=1 TO 40:FOR I=0 TO 20:Q$(I)=STR$(K)+LEFT$(C$,I*3):NEXT I,K:FOR I=0 TO 20:PRINT Q$(I);LEN(Q$(I));:NEXT:PRINT
+50 PRINT FRE(0);FRE(""):ERASE Q$:PRINT FRE(0);FRE("")
+60 S$="":FOR I=65 TO 90:S$=CHR$(I)+S$:NEXT:PRINT S$
+70 T$="":FOR I=1 TO LEN(S$):T$=T$+MID$(S$,LEN(S$)-I+1,1):NEXT:PRINT T$
+80 PRINT CVI(MKI$(1234));CVS(MKS$(1.5));CVD(MKD$(1.23456789012#));LEN(MKD$(1))
+90 PRINT VARPTR(A$)>0;LEN(VARPTR$(A$))
+RUN
+PRINT LEN(A$+B$);A$
+LIST 10
+DIM Z$(3000)
+FOR I=0 TO 3000:Z$(I)=STRING$(50,"z"):NEXT
+PRINT I
+PRINT (("a"+("b"+("c"+("d"+("e"+("f"+("g"+("h"+("i"+("j"+("k"+"l")))))))))))
+A$="x":A$=A$+A$+A$:PRINT A$
+PRINT "a";"b","c";TAB(20);"d";SPC(3);"e"
+PRINT CVI("a")
+PRINT ASC(MID$("xyz",2));VAL("");VAL("1D3");VAL("1E");VAL("-");VAL(".")
+A$="abc":PRINT A$=LEFT$(A$,3);A$>LEFT$(A$,2)
+SWAP A$,B$:PRINT A$;B$

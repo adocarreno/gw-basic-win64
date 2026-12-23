@@ -1,0 +1,146 @@
+Ok
+10 REM chain tests
+20 COMMON A,B$,C%(),D$(),E#,F$
+25 COMMON NOPE,X()
+30 A=1.5:B$="lit":DIM C%(3),D$(2,2):C%(2)=77:D$(1,1)="q"+"r":D$(2,2)="const":E#=1.25D0:F$=STRING$(20,"f"):G=9:G$="gone"
+35 OPEN "KEEP" FOR OUTPUT AS 1
+40 CHAIN "TWO"
+SAVE "ONE"
+Ok
+NEW
+Ok
+10 PRINT A;B$;C%(2);D$(1,1);D$(2,2);E#;F$;G;G$
+20 PRINT #1,"still open":PRINT LOC(1)
+30 N=N+1:A$="new"+B$:PRINT FRE("")>30000
+40 CHAIN MERGE "THREE",1000,ALL,DELETE 100-200
+50 PRINT "never"
+100 REM go
+150 REM away
+200 REM too
+300 PRINT "300":END
+SAVE "TWO",A
+Ok
+NEW
+Ok
+1000 PRINT "merged";A$;D$(1,1);N;A
+1010 CLOSE:GOTO 300
+SAVE "THREE",A
+Ok
+RUN "ONE"
+ 1.5 lit 77 qrconst 1.25 ffffffffffffffffffff 0 
+ 0 
+-1 
+mergednewlitqr 1  1.5 
+300
+Ok
+LIST
+10 PRINT A;B$;C%(2);D$(1,1);D$(2,2);E#;F$;G;G$
+20 PRINT #1,"still open":PRINT LOC(1)
+30 N=N+1:A$="new"+B$:PRINT FRE("")>30000
+40 CHAIN MERGE "THREE",1000,ALL,DELETE 100-200
+50 PRINT "never"
+300 PRINT "300":END
+1000 PRINT "merged";A$;D$(1,1);N;A
+1010 CLOSE:GOTO 300
+Ok
+RUN "TWO"
+ 0  0  0  0 
+Bad file mode in 20
+Ok
+CHAIN "TWO",300
+300
+Ok
+CHAIN "NONE"
+File not found
+Ok
+PRINT "alive";A
+alive 0 
+Ok
+CHAIN "TWO",55
+Undefined line number
+Ok
+CHAIN "TWO",ALL
+ 0  0  0  0 
+Bad file mode in 20
+Ok
+CHAIN "TWO",,ALL
+ 0  0  0  0 
+Bad file mode in 20
+Ok
+CHAIN MERGE "THREE",,DELETE 100-160
+Illegal function call
+Ok
+CHAIN MERGE "THREE",,DELETE 100-150
+ 0  0  0  0 
+Bad file mode in 20
+Ok
+CHAIN MERGE "ONE"
+Bad file mode
+Ok
+LIST
+10 PRINT A;B$;C%(2);D$(1,1);D$(2,2);E#;F$;G;G$
+20 PRINT #1,"still open":PRINT LOC(1)
+30 N=N+1:A$="new"+B$:PRINT FRE("")>30000
+40 CHAIN MERGE "THREE",1000,ALL,DELETE 100-200
+50 PRINT "never"
+200 REM too
+300 PRINT "300":END
+1000 PRINT "merged";A$;D$(1,1);N;A
+1010 CLOSE:GOTO 300
+Ok
+NEW
+Ok
+10 OPTION BASE 1:DEFINT A-Z:DIM Z(3):Z(1)=5:Q=3
+20 CHAIN "SIX",,ALL
+SAVE "FIVE"
+Ok
+NEW
+Ok
+10 PRINT Z%(1);Q%;Q
+20 DIM Y(2):PRINT Y(0)
+SAVE "SIX"
+Ok
+RUN "FIVE"
+ 5  3  0 
+Subscript out of range in 20
+Ok
+NEW
+Ok
+10 COMMON A$(:A$="x"
+20 CHAIN "SIX"
+RUN
+Missing operand in 10
+Ok
+10 COMMON A$("x")
+RUN
+Illegal function call in 10
+Ok
+10 COMMON A$ B
+RUN
+Syntax error in 10
+Ok
+10 COMMON A$,
+RUN
+Syntax error in 10
+Ok
+10 IF 1 THEN COMMON Z$
+15 Z$="then":DATA a:COMMON W$:W$="after data"
+20 CHAIN "SEVEN"
+SAVE "S0"
+Ok
+NEW
+Ok
+10 PRINT Z$;W$
+SAVE "SEVEN"
+Ok
+RUN "S0"
+after data
+Ok
+NEW
+Ok
+10 GOSUB 20
+20 FOR I=1 TO 2:ON ERROR GOTO 90:CHAIN "SEVEN",77
+90 PRINT "handler":RESUME NEXT
+RUN
+FOR Without NEXT in 20
+Ok

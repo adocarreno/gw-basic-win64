@@ -1,0 +1,12 @@
+Ok
+10 PRINT "old"
+30 PRINT "keep"
+AUTO
+10*PRINT 1
+20 GOTO 10
+30*
+40 
+50 PRINT 5
+60   PRINT "sp"
+70 10 FOO
+7020 

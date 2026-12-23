@@ -1,0 +1,40 @@
+Ok
+OPEN "D" FOR OUTPUT AS 2
+Ok
+PRINT #2,"ab";1/0;3
+Division by zero
+Ok
+PRINT #2,USING "###";1/0;EXP(99)
+Division by zero
+Overflow
+Ok
+WRITE #2,1/0
+Division by zero
+Ok
+PRINT #2,VAL("1E99")
+Overflow
+Ok
+OPEN "C" AS 1 LEN=5
+Ok
+PRINT #1,"ab";1.5 MOD 0;
+Division by zero
+FIELD overflow
+Ok
+10 ON ERROR GOTO 20
+15 PRINT #2,"x";1/0:END
+20 PRINT ERR:RESUME NEXT
+RUN
+ 54 
+Ok
+CLOSE
+Ok
+NEW
+Ok
+30 OPEN "D" FOR INPUT AS 1
+40 LINE INPUT #1,A$:PRINT A$:IF NOT EOF(1) THEN 40
+RUN
+ab 1.701412E+38  3 
+% 1.701412E+38% 1.701412E+38
+1.701412E+38
+ 1.701411834604692D+38 
+Ok

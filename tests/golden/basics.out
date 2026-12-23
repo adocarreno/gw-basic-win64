@@ -1,0 +1,34 @@
+Ok
+PRINT 1+2
+ 3 
+Ok
+10 FOR I=1 TO 5: PRINT I;I/3,SQR(I): NEXT
+20 A$="Hello":PRINT A$+" world";LEN(A$)
+30 PRINT RND;RND;1D0/3;1E10;-5;.5
+LIST
+10 FOR I=1 TO 5: PRINT I;I/3,SQR(I): NEXT
+20 A$="Hello":PRINT A$+" world";LEN(A$)
+30 PRINT RND;RND;1#/3;1E+10;-5;.5
+Ok
+RUN
+ 1  .3333334   1 
+ 2  .6666667   1.414214 
+ 3  1          1.732051 
+ 4  1.333333   2 
+ 5  1.666667   2.236068 
+Hello world 5 
+ .1213501  .651861  .3333333333333333  1E+10 -5  .5 
+Ok
+PRINT USING "##.##^^^^ $$###.##";1234.5;12.3
+ 1.23E+03   $12.30
+Ok
+FOO=3:PRINT FOO,HEX$(255)
+ 3            FF
+Ok
+GOTO 99
+Undefined line number
+Ok
+PRINT 1/0
+Division by zero
+ 1.701412E+38 
+Ok

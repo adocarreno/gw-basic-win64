@@ -1,0 +1,70 @@
+Ok
+DEF SEG:POKE 30000,65:POKE 30001,66:POKE 30002,26:POKE 30003,67
+Ok
+BSAVE "T.BIN",30000,4
+Ok
+BSAVE "T.BIN"
+Syntax error
+Ok
+BSAVE "T.BIN",30000
+Syntax error
+Ok
+BSAVE "T.BIN",30000,4,5
+Syntax error
+Ok
+BSAVE "T.BIN",30000,"x"
+Type mismatch
+Ok
+BSAVE T,1,2
+Type mismatch
+Ok
+FOR I=0 TO 3:POKE 30000+I,0:NEXT
+Ok
+BLOAD "T.BIN"
+Ok
+FOR I=0 TO 3:PRINT PEEK(30000+I);:NEXT
+ 65  66  26  67 
+Ok
+BLOAD "T.BIN",30100
+Ok
+FOR I=0 TO 4:PRINT PEEK(30100+I);:NEXT
+ 65  66  26  67  0 
+Ok
+BLOAD "T.BIN",1,2
+Syntax error
+Ok
+BLOAD "T.BIN",
+Missing operand
+Ok
+BLOAD "NONE"
+File not found
+Ok
+BLOAD
+Missing operand
+Ok
+SAVE "P"
+Ok
+BLOAD "P"
+Bad file mode
+Ok
+OPEN "T.BIN" FOR INPUT AS 1
+Ok
+PRINT LOF(1)
+ 12 
+Ok
+A$=INPUT$(7,1):FOR I=1 TO LEN(A$):PRINT ASC(MID$(A$,I));:NEXT
+ 253  0  16  48  117  4  0 
+Ok
+CLOSE
+Ok
+
+CLOSE:OPEN "E" FOR OUTPUT AS 1:CLOSE:BLOAD "E."
+Bad file mode
+Ok
+BLOAD "E."
+Bad file mode
+Ok
+10 OPEN "E" FOR OUTPUT AS 1:BLOAD "T.BIN",30000:PRINT "x"
+RUN
+x
+Ok

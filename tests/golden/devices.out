@@ -1,0 +1,163 @@
+Ok
+8 WIDTH 
+RUN
+Missing operand in 8
+Ok
+WIDTH
+Missing operand
+Ok
+WIDTH "SCRN:"
+Syntax error
+Ok
+WIDTH ,
+Ok
+WIDTH 80,
+Ok
+WIDTH 80,25
+Ok
+OPEN "SCRN:" FOR OUTPUT AS 1
+Ok
+PRINT #1,"to screen",1,2:WRITE #1,"a",2:PRINT "x";:PRINT #1,"y"
+to screen      1             2 
+"a",2
+xy
+Ok
+PRINT #1,TAB(70);"wraps around here";1;2,3,4,5,6,7
+                                                                     
+wraps around here 1  2       3             4             5 
+ 6             7 
+Ok
+WIDTH #1,20:PRINT #1,1,2,3,"abcdefghijklmnopqrstuvwxyz":PRINT #1,"0123456789012345";55555
+ 1 
+ 2 
+ 3 
+abcdefghijklmnopqrstuvwxyz
+0123456789012345
+ 55555 
+Ok
+PRINT EOF(1)
+Bad file mode
+Ok
+PRINT LOC(1)
+Bad file mode
+Ok
+PRINT LOF(1)
+Bad file mode
+Ok
+OPEN "scrn:" FOR INPUT AS 2
+Bad file mode
+Ok
+OPEN "SCRN:name" FOR APPEND AS 2
+Bad file mode
+Ok
+OPEN "SCRN:" AS 2
+Bad file mode
+Ok
+OPEN "SCRN:" FOR OUTPUT AS 2 LEN=5
+Syntax error
+Ok
+INPUT #1,A$
+Bad file mode
+Ok
+GET #1
+Bad file mode
+Ok
+CLOSE 1
+Ok
+OPEN "KYBD:" FOR OUTPUT AS 1
+Bad file mode
+Ok
+OPEN "KYBD" FOR INPUT AS 1
+File not found
+Ok
+OPEN "FOO:" FOR OUTPUT AS 1
+Bad file name
+Ok
+OPEN ":" FOR OUTPUT AS 1
+Bad file name
+Ok
+OPEN ":X" FOR OUTPUT AS 1
+Bad file name
+Ok
+OPEN "1:X" FOR OUTPUT AS 1
+Bad file name
+Ok
+OPEN "KYBD:" FOR INPUT AS 1:PRINT "opened":CLOSE
+opened
+Ok
+SAVE "FOO:X"
+Bad file name
+Ok
+WIDTH "SCRN:",80
+Ok
+WIDTH "SCRN:",60
+Ok
+WIDTH "FOO",60
+Bad file name
+Ok
+WIDTH "SCRN:"
+Syntax error
+Ok
+WIDTH "SCRN:",0
+Illegal function call
+Ok
+WIDTH "SCRN:",300
+Illegal function call
+Ok
+10 REM list me
+LIST ,"SCRN:"
+8 WIDTH 
+10 REM list me
+Ok
+SAVE "SCRN:",A
+8 WIDTH 
+10 REM list me
+Ok
+PRINT "next"
+next
+Ok
+20 OPEN "SCRN:" FOR OUTPUT AS 1:PRINT #1,"chained":CHAIN "Q"
+SAVE "R"
+Ok
+NEW
+Ok
+10 PRINT #1,"still"
+SAVE "Q"
+Ok
+RUN "R"
+Missing operand in 8
+Ok
+WIDTH
+Missing operand
+Ok
+WIDTH ,
+Ok
+CLOSE:WIDTH "SCRN:",255
+Ok
+OPEN "SCRN:" FOR OUTPUT AS 1:PRINT #1,STRING$(70,"a");"abcdefghijklmnopq":PRINT #1,1,2,3,4,5,6,7,8,9
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabcdefghijklmnopq
+ 1             2             3             4             5             6             7         8             9 
+Ok
+PRINT STRING$(70,"a");"abcdefghijklmnopq":PRINT 1,2,3,4,5,6,7,8,9
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+abcdefghijklmnopq
+ 1             2             3             4             5 
+ 6             7             8             9 
+Ok
+CLOSE:WIDTH "SCRN:",80
+Ok
+OPEN "SCRN:" FOR OUTPUT AS 1:PRINT #1,STRING$(70,"a");"abcdefghijklmnopq"
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+abcdefghijklmnopq
+Ok
+PRINT "ab";:PRINT #1,"cd","e":PRINT #1,TAB(10);"x";TAB(5);"y"
+abcd          e
+         x
+    y
+Ok
+CLOSE:WIDTH 40:OPEN "SCRN:" FOR OUTPUT AS 1:PRINT #1,STRING$(30,"a");"abcdefghijklmnopq":PRINT #1,1,2,3,4,5
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabcdefghijklmnopq
+ 1             2             3             4           5 
+Ok
+WIDTH 80
+Ok

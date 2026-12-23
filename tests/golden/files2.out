@@ -1,0 +1,144 @@
+Ok
+10 OPEN "R" AS 1
+20 PRINT #1,"x":PUT 1
+RUN
+Ok
+NAME "R" AS "S"
+File already open
+Ok
+KILL "R"
+File already open
+Ok
+FILES
+R            
+Ok
+CLOSE
+Ok
+NAME "R" AS "S"
+Ok
+FILES
+S            
+Ok
+OPEN "T" FOR OUTPUT AS 1
+Ok
+PRINT #1,"p q  ,r  ,s  "
+Ok
+CLOSE
+Ok
+OPEN "I",1,"T"
+Ok
+INPUT #1,A$,B$,C$:PRINT A$"|"B$"|"C$"|"
+p q|r|s|
+Ok
+10 X
+SAVE "P"
+Ok
+NEW
+Ok
+LOAD "P"
+Ok
+PRINT FRE(0)
+ 60881 
+Ok
+NEW
+Ok
+PRINT FRE(0)
+ 60905 
+Ok
+LOAD "P",R
+Syntax error in 10
+Ok
+PRINT FRE(0)
+ 60873 
+Ok
+RUN "P"
+Syntax error in 10
+Ok
+PRINT FRE(0)
+ 60873 
+Ok
+RUN "P",R
+Syntax error in 10
+Ok
+PRINT FRE(0)
+ 60873 
+Ok
+CHAIN "P"
+Syntax error in 10
+Ok
+PRINT FRE(0)
+ 60873 
+Ok
+NEW
+Ok
+10 PRINT 1
+SAVE "Q"
+Ok
+RUN "Q"
+ 1 
+Ok
+PRINT FRE(0)
+ 60897 
+Ok
+CHAIN "Q"
+ 1 
+Ok
+PRINT FRE(0)
+ 60897 
+Ok
+CHAIN MERGE "Q"
+Bad file mode
+Ok
+PRINT FRE(0)
+ 60896 
+Ok
+SAVE "QA",A
+Ok
+CHAIN "QA"
+ 1 
+Ok
+PRINT FRE(0)
+ 60897 
+Ok
+RUN "Q",R
+ 1 
+Ok
+PRINT FRE(0)
+ 60897 
+Ok
+10 PRINT EOF(1);LOC(1);LOF(1)
+20 PRINT #1,"x"
+SAVE "P",A
+Ok
+SAVE "B"
+Ok
+NEW
+Ok
+10 OPEN "L" FOR OUTPUT AS 1
+20 LOAD "P",R
+RUN
+-1  0  0 
+Ok
+10 OPEN "L" FOR OUTPUT AS 1
+20 LOAD "B",R
+RUN
+-1  0  0 
+Ok
+10 FOR I=1 TO 2:OPEN "L" FOR OUTPUT AS 1:ON ERROR GOTO 50
+20 LOAD "P",R
+50 PRINT ERR
+RUN
+FOR Without NEXT in 10
+Ok
+NEW
+Ok
+10 OPEN "L" FOR OUTPUT AS 1:PRINT EOF(1):PRINT #1,"y":PRINT EOF(1)
+RUN
+-1 
+Bad file mode in 10
+Ok
+NEW
+Ok
+OPEN "SAME" AS 1:CLOSE:NAME "SAME" AS "SAME"
+File already exists
+Ok

@@ -1,0 +1,335 @@
+Ok
+10 ON ERROR GOTO 100
+20 PRINT 1/0
+30 X=ASC("")
+40 PRINT "resumed":ERROR 200:PRINT "next stmt"
+50 GOTO 999
+60 A$="x"+1
+70 PRINT "end":END
+100 PRINT "error";ERR;"in";ERL
+110 IF ERL=50 THEN RESUME 60
+120 RESUME NEXT
+RUN
+error 11 in 20 
+error 5 in 30 
+resumed
+error 200 in 40 
+next stmt
+error 8 in 50 
+error 13 in 60 
+end
+Ok
+NEW
+Ok
+10 ON ERROR GOTO 50
+20 ERROR 5
+30 END
+50 ON ERROR GOTO 0
+RUN
+Illegal function call in 20
+Ok
+10 ON ERROR GOTO 50
+20 A=1:B=SQR(-1)
+30 PRINT "ok":END
+50 PRINT ERR:RESUME
+50 PRINT ERR;ERL:A=A+1:IF A<3 THEN RESUME ELSE RESUME 30
+RUN
+ 5  20 
+ 5  20 
+ok
+Ok
+NEW
+Ok
+10 ON ERROR GOTO 50
+20 ERROR 5
+50 PRINT "h"
+RUN
+h
+No RESUME in 50
+Ok
+50 ERROR 7
+RUN
+Out of memory in 50
+Ok
+RESUME
+Out of memory in 50
+Ok
+ERROR 0
+Out of memory in 50
+Ok
+ERROR 255
+Out of memory in 50
+Ok
+ERROR 256
+Out of memory in 50
+Ok
+ERROR 1
+Out of memory in 50
+Ok
+ERROR 28
+Out of memory in 50
+Ok
+ERROR 50
+Out of memory in 50
+Ok
+ERROR 74
+Out of memory in 50
+Ok
+ERROR 75
+Out of memory in 50
+Ok
+FOO BAR
+Out of memory in 50
+Ok
+PRINT "A"*2
+Out of memory in 50
+Ok
+PRINT "A"+2
+Out of memory in 50
+Ok
+PRINT 2+"A"
+Out of memory in 50
+Ok
+A$=1
+Out of memory in 50
+Ok
+A=""
+Out of memory in 50
+Ok
+PRINT (1
+Out of memory in 50
+Ok
+PRINT 1)
+ 1 
+Out of memory in 50
+Ok
+PRINT 1+
+Out of memory in 50
+Ok
+PRINT SQR(-1)
+Out of memory in 50
+Ok
+PRINT LOG(0)
+Out of memory in 50
+Ok
+PRINT 40000%
+ 40000 
+Ok
+PRINT 1E39
+Out of memory in 50
+Ok
+PRINT 1E30*1E30
+Out of memory in 50
+Ok
+PRINT -1E30*1E30
+Out of memory in 50
+Ok
+PRINT EXP(100)
+Out of memory in 50
+Ok
+A%=40000
+Out of memory in 50
+Ok
+PRINT CINT(32767.5)
+Out of memory in 50
+Ok
+PRINT 32767*2,32767+1,-32768-1
+ 65534         32768        -32769 
+Ok
+PRINT 5\0
+Out of memory in 50
+Ok
+PRINT 5 MOD 0
+Out of memory in 50
+Ok
+PRINT 0^-1
+Out of memory in 50
+Ok
+PRINT (-2)^3,(-2)^.5
+-8            
+Out of memory in 50
+Ok
+PRINT LEFT$("abc",-1)
+Out of memory in 50
+Ok
+PRINT LEFT$("abc",256)
+Out of memory in 50
+Ok
+PRINT MID$("abc",0)
+Out of memory in 50
+Ok
+PRINT CHR$(256)
+Out of memory in 50
+Ok
+PRINT STRING$(3,"")
+Out of memory in 50
+Ok
+PRINT STRING$(300,"a")
+Out of memory in 50
+Ok
+DIM A(10):DIM A(10)
+Out of memory in 50
+Ok
+PRINT A(11)
+Out of memory in 50
+Ok
+PRINT A(-1)
+Out of memory in 50
+Ok
+PRINT A(1,1)
+Out of memory in 50
+Ok
+B(11)=1
+Out of memory in 50
+Ok
+OPTION BASE 1
+Out of memory in 50
+Ok
+CLEAR
+Ok
+OPTION BASE 1
+Ok
+PRINT C(0)
+Subscript out of range
+Ok
+OPTION BASE 0
+Duplicate Definition
+Ok
+OPTION BASE 2
+Syntax error
+Ok
+ERASE Q
+Illegal function call
+Ok
+SWAP A,B$
+Type mismatch
+Ok
+SWAP A,NOTTHERE
+Illegal function call
+Ok
+DEF FNA(X)=X
+Illegal direct
+Ok
+PRINT FNZ(1)
+Undefined user function
+Ok
+RESUME
+RESUME without error
+Ok
+CONT
+Can't continue
+Ok
+NEXT
+NEXT without FOR
+Ok
+RETURN
+RETURN without GOSUB
+Ok
+WEND
+WEND without WHILE
+Ok
+10 PRINT FNZ(1)
+RUN
+Undefined user function in 10
+Ok
+10 GOTO
+RUN
+Syntax error in 10
+Ok
+10 IF 1 PRINT
+RUN
+Syntax error in 10
+Ok
+10 IF 1 THEN 99
+RUN
+Undefined line number in 10
+Ok
+10 LET 5=3
+RUN
+Syntax error in 10
+Ok
+10 PRINT 1 2 3 "a" "b"
+RUN
+ 123 ab
+Illegal function call in 20
+Ok
+10 = 5
+RUN
+Syntax error in 10
+Ok
+10 )
+RUN
+Syntax error in 10
+Ok
+10 PRINT USING
+RUN
+Missing operand in 10
+Ok
+10 STOP 5
+RUN
+Syntax error in 10
+Ok
+70000 PRINT
+Syntax error
+Ok
+65530 PRINT
+Syntax error
+Ok
+65529 PRINT
+LIST
+10 STOP 5
+20 ERROR 5
+50 ERROR 7
+65529 PRINT
+Ok
+12
+Undefined line number
+Ok
+X$=STRING$(255,"x"):X$=X$+"y"
+String too long
+Ok
+PRINT 1=2=0,1<2,2>=2,"a"<"b","a"="A","ab">"a"
+-1            -1            -1            -1             0 
+-1 
+Ok
+PRINT 1==2
+Syntax error
+Ok
+PRINT 1=>2,1=<2,1><2
+ 0            -1            -1 
+Ok
+PRINT 1<<2
+Syntax error
+Ok
+RESTORE 5
+Undefined line number
+Ok
+CLEAR -1
+Illegal function call
+Ok
+RENUM 0
+Ok
+AUTO 0,0
+Illegal function call
+Ok
+PRINT NOT "A"
+Type mismatch
+Ok
+PRINT -"A"
+A
+Ok
+PRINT ABS("A")
+A
+Ok
+PRINT LEN(5)
+Type mismatch
+Ok
+PRINT VAL(5)
+Type mismatch
+Ok
+PRINT CINT("A")
+Type mismatch
+Ok
+FOR I$="A" TO "B"
+Type mismatch
+Ok

@@ -1,0 +1,247 @@
+Ok
+PRINT 1,2,3,4,5,6
+ 1             2             3             4             5 
+ 6 
+Ok
+PRINT 1;2;3;-4;5.5
+ 1  2  3 -4  5.5 
+Ok
+PRINT "a","b","c","d","e","f"
+a             b             c             d             e
+f
+Ok
+PRINT ,,"x"
+                            x
+Ok
+PRINT 123456789012345#,2
+ 123456789012345             2 
+Ok
+PRINT 12345678901#,2
+ 12345678901   2 
+Ok
+PRINT 1234567890123#,2
+ 1234567890123               2 
+Ok
+PRINT TAB(5);"x";TAB(3);"y";TAB(85);"z"
+    x
+  y z
+Ok
+PRINT TAB(0);"x";TAB(-5);"y";SPC(-2);"z";SPC(90);"w"
+x
+yz          w
+Ok
+PRINT "a";:PRINT "b"
+ab
+Ok
+PRINT "a",:PRINT "b"
+a             b
+Ok
+PRINT TAB(10);:PRINT "b"
+         b
+Ok
+PRINT STRING$(79,"x")
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Ok
+PRINT STRING$(80,"x")
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Ok
+PRINT STRING$(81,"x")
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Ok
+PRINT STRING$(78,"x");1
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ 1 
+Ok
+PRINT STRING$(75,"x");12;13
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 12 
+ 13 
+Ok
+PRINT STRING$(70,"x"),1
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ 1 
+Ok
+PRINT STRING$(10,"x");STRING$(75,"y")
+xxxxxxxxxx
+yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+Ok
+FOR I=1 TO 40:PRINT I;:NEXT
+ 1  2  3  4  5  6  7  8  9  10  11  12  13  14  15  16  17  18  19  20  21  22 
+ 23  24  25  26  27  28  29  30  31  32  33  34  35  36  37  38  39  40 
+Ok
+PRINT
+
+Ok
+WIDTH 40:PRINT 1,2,3,4:PRINT STRING$(45,"w")
+ 1             2 
+ 3             4 
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+Ok
+WIDTH 80
+Ok
+WIDTH 50
+Illegal function call
+Ok
+WRITE 1,"a",-2.5,1E20;"b"
+1,"a",-2.5,1E+20,"b"
+Ok
+WRITE
+
+Ok
+WRITE "x"
+"x"
+Ok
+WRITE 1,
+1,
+Missing operand
+Ok
+PRINT USING "###";1;22;333;4444
+  1 22333%4444
+Ok
+PRINT USING "##.##";1.234,-1.236,100
+ 1.23-1.24%100.00
+Ok
+PRINT USING "+##.## ";1;-1
+ +1.00  -1.00 
+Ok
+PRINT USING "##.##- ";1;-1
+ 1.00   1.00- 
+Ok
+PRINT USING "##.##+ ";1;-1
+ 1.00+  1.00- 
+Ok
+PRINT USING "**##.## ";1;-12
+***1.00 *-12.00 
+Ok
+PRINT USING "$$##.## ";1;-12;12345
+  $1.00 -$12.00 %$12345.00 
+Ok
+PRINT USING "**$##.## ";1;-12
+***$1.00 *-$12.00 
+Ok
+PRINT USING "#,###,###.##";1234567.89#;12.5;-9999.999
+1,234,567.89       12.50  -10,000.00
+Ok
+PRINT USING "##.##^^^^ ";1;12345;-.00123;1D100
+Overflow
+ 1.00E+00  1.23E+04 -1.23E-03  1.70D+38 
+Ok
+PRINT USING "+.###^^^^ ";1;-1234
++.100E+01 -.123E+04 
+Ok
+PRINT USING "!";"abc";"d"
+ad
+Ok
+PRINT USING "\  \|";"abcdef";"x"
+abcd|x   |
+Ok
+PRINT USING "&|";"abcdef";"x"
+abcdef|x|
+Ok
+PRINT USING "Total: ### items_#";5
+Total:   5 items#
+Ok
+PRINT USING "a_!b ##";5
+a!b  5
+Ok
+PRINT USING "x";5
+x
+Illegal function call
+Ok
+PRINT USING "";5
+Illegal function call
+Ok
+PRINT USING "##";"a"
+Type mismatch
+Ok
+PRINT USING "!";5
+Type mismatch
+Ok
+PRINT USING "##";1;
+ 1
+Ok
+PRINT USING "## and ##";1,2,3
+ 1 and  2 3 and 
+Ok
+PRINT USING "## and ##";1
+ 1 and 
+Ok
+PRINT USING "#";-5
+%-5
+Ok
+PRINT USING ".##";.5;-.5;5
+.50%-.50%5.00
+Ok
+PRINT USING "$";5
+$
+Illegal function call
+Ok
+PRINT USING "* # $ + - .";5
+* 5 $ + - .
+Ok
+PRINT USING "+";1
++
+Illegal function call
+Ok
+PRINT USING "++##";1
++ +1
+Ok
+PRINT USING "##########################";1
+Illegal function call
+Ok
+PRINT USING "\";"abc"
+\
+Illegal function call
+Ok
+PRINT USING "\  ";"abc"
+\  
+Illegal function call
+Ok
+PRINT USING "###.";5
+  5.
+Ok
+PRINT USING "#.#.#";1,2
+1.0%2.0
+Ok
+PRINT USING "##^^^";5
+ 5^^^
+Ok
+PRINT USING "#^^^^";5;55
+ E+02 E+03
+Ok
+PRINT USING "##.#%";12.34
+12.3%
+Ok
+PRINT USING "###,";1234
+%1,234
+Ok
+PRINT USING "###,###.#";123456.7;1
+123,456.7      1.0
+Ok
+A$="##.# ":PRINT USING A$+"!";1.5;"z"
+ 1.5 z
+Ok
+PRINT USING "###";32767;-5;A%
+%32767 -5  0
+Ok
+PRINT 1.5;.1;.01;.001;1E-10;1E7;16777216;9999999;99999999;123456.7;.123456789
+ 1.5  .1  .01  .001  1E-10  1E+07  16777216  9999999  99999999  123456.7 
+ .123456789 
+Ok
+PRINT 1#;.1#;1D-10;1D16;1D17;1234567890123456#;.1234567890123456#
+ 1  .1  .0000000001  1D+16  1D+17  1234567890123456  .1234567890123456 
+Ok
+PRINT -0;0;-.5;1/3;2/3;1#/3;100;1000000;10000000
+ 0  0 -.5  .3333334  .6666667  .3333333333333333  100  1000000  10000000 
+Ok
+PRINT &HFFFF;&H7FFF;&O177777;&H
+-1  32767 -1  0 
+Ok
+PRINT "a" "b" 1 2 A$
+ab 12 ##.# 
+Ok
+PRINT ;;;"x";;
+x
+Ok
+PRINT CHR$(65);CHR$(8);"B"
+AB
+Ok

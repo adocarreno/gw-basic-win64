@@ -1,0 +1,108 @@
+Ok
+A$="Hello, World":PRINT LEN(A$);LEFT$(A$,5);"|";RIGHT$(A$,5);"|";MID$(A$,8,3);"|";MID$(A$,8)
+ 12 Hello|World|Wor|World
+Ok
+PRINT LEFT$(A$,0);RIGHT$(A$,0);MID$(A$,50);"|";LEFT$(A$,99);"|";RIGHT$(A$,99);MID$(A$,12,5)
+|Hello, World|Hello, Worldd
+Ok
+PRINT INSTR(A$,"o");INSTR(6,A$,"o");INSTR(A$,"zz");INSTR(A$,"");INSTR(20,A$,"o");INSTR("","a");INSTR("","");INSTR(A$,A$)
+ 5  9  0  1  0  0  0  1 
+Ok
+PRINT INSTR(3,A$,"")
+ 3 
+Ok
+PRINT ASC("A");CHR$(66);STR$(5);STR$(-5);STR$(1.5);VAL("12.5abc");VAL("abc");VAL("  -3e2");VAL("&HFF");VAL("&O17");VAL("1 2 3")
+ 65 B 5-5 1.5 12.5  0 -300  255  15  123 
+Ok
+PRINT HEX$(255);" ";OCT$(8);" ";HEX$(-1);" ";HEX$(65535);" ";HEX$(0);HEX$(40000)
+FF 10 FFFF FFFF 09C40
+Ok
+PRINT SPACE$(3);"x";STRING$(3,65);STRING$(4,"bc");"|"
+   xAAAbbbb|
+Ok
+MID$(A$,1,5)="HOWDY AND MORE":PRINT A$
+HOWDY, World
+Ok
+MID$(A$,10)="xyzzy":PRINT A$
+HOWDY, Woxyz
+Ok
+MID$(A$,13)="q"
+Illegal function call
+Ok
+MID$(A$,2,0)="q":PRINT A$
+HOWDY, Woxyz
+Ok
+B$=A$:MID$(B$,1)="J":PRINT A$;B$
+HOWDY, WoxyzJOWDY, Woxyz
+Ok
+PRINT "a"+"b"+"c"="abc";"b">"a";"a"<"aa";""="";"Z"<"a"
+-1 -1 -1 -1 -1 
+Ok
+10 A$="literal":B$=A$:MID$(A$,1,1)="L":PRINT A$,B$
+20 FOR I=1 TO 200:C$=C$+"x":D$=C$:NEXT:PRINT LEN(C$);LEN(D$);FRE("")
+30 DIM Q$(20):FOR I=0 TO 20:Q$(I)=STR$(I)+C$:NEXT:PRINT LEN(Q$(20));FRE(0);FRE("");LEFT$(Q$(7),5)
+40 FOR K=1 TO 40:FOR I=0 TO 20:Q$(I)=STR$(K)+LEFT$(C$,I*3):NEXT I,K:FOR I=0 TO 20:PRINT Q$(I);LEN(Q$(I));:NEXT:PRINT
+50 PRINT FRE(0);FRE(""):ERASE Q$:PRINT FRE(0);FRE("")
+60 S$="":FOR I=65 TO 90:S$=CHR$(I)+S$:NEXT:PRINT S$
+70 T$="":FOR I=1 TO LEN(S$):T$=T$+MID$(S$,LEN(S$)-I+1,1):NEXT:PRINT T$
+80 PRINT CVI(MKI$(1234));CVS(MKS$(1.5));CVD(MKD$(1.23456789012#));LEN(MKD$(1))
+90 PRINT VARPTR(A$)>0;LEN(VARPTR$(A$))
+RUN
+Literal       literal
+ 200  200  59969 
+ 203  55591  55644  7xxx
+ 40 3  40xxx 6  40xxxxxx 9  40xxxxxxxxx 12  40xxxxxxxxxxxx 15  40xxxxxxxxxxxxxxx
+ 18  40xxxxxxxxxxxxxxxxxx 21  40xxxxxxxxxxxxxxxxxxxxx 24 
+ 40xxxxxxxxxxxxxxxxxxxxxxxx 27  40xxxxxxxxxxxxxxxxxxxxxxxxxxx 30 
+ 40xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 33  40xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 36 
+ 40xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 39 
+ 40xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 42 
+ 40xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 45 
+ 40xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 48 
+ 40xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 51 
+ 40xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 54 
+ 40xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 57 
+ 40xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 60 
+ 40xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 63 
+ 574  59196 
+ 59268  59961 
+ZYXWVUTSRQPONMLKJIHGFEDCBA
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+ 1234  1.5  1.23456789012  8 
+-1  3 
+Ok
+PRINT LEN(A$+B$);A$
+ 14 Literal
+Ok
+LIST 10
+10 A$="literal":B$=A$:MID$(A$,1,1)="L":PRINT A$,B$
+Ok
+DIM Z$(3000)
+Ok
+FOR I=0 TO 3000:Z$(I)=STRING$(50,"z"):NEXT
+Out of string space
+Ok
+PRINT I
+ 1017 
+Ok
+PRINT (("a"+("b"+("c"+("d"+("e"+("f"+("g"+("h"+("i"+("j"+("k"+"l")))))))))))
+String formula too complex
+Ok
+A$="x":A$=A$+A$+A$:PRINT A$
+xxx
+Ok
+PRINT "a";"b","c";TAB(20);"d";SPC(3);"e"
+ab            c    d   e
+Ok
+PRINT CVI("a")
+Illegal function call
+Ok
+PRINT ASC(MID$("xyz",2));VAL("");VAL("1D3");VAL("1E");VAL("-");VAL(".")
+ 121  0  1000  1  0  0 
+Ok
+A$="abc":PRINT A$=LEFT$(A$,3);A$>LEFT$(A$,2)
+-1 -1 
+Ok
+SWAP A$,B$:PRINT A$;B$
+literalabc
+Ok

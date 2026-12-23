@@ -1,0 +1,100 @@
+Ok
+PRINT -"A"
+A
+Ok
+PRINT ABS("A")
+A
+Ok
+PRINT SGN("A")
+Type mismatch
+Ok
+PRINT INT("A")
+A
+Ok
+PRINT FIX("A")
+Type mismatch
+Ok
+PRINT SQR("A")
+Type mismatch
+Ok
+PRINT CSNG("A")
+Type mismatch
+Ok
+PRINT CDBL("A")
+Type mismatch
+Ok
+PRINT HEX$("A")
+Type mismatch
+Ok
+PRINT CHR$("A")
+Type mismatch
+Ok
+PRINT STR$("A")
+Type mismatch
+Ok
+PRINT RND("A")
+Type mismatch
+Ok
+PRINT FRE("A")
+ 60905 
+Ok
+PRINT PEEK("A")
+Type mismatch
+Ok
+PRINT SPACE$("A")
+Type mismatch
+Ok
+PRINT ASC(5)
+Type mismatch
+Ok
+PRINT LEFT$(5,1)
+Type mismatch
+Ok
+PRINT INSTR(1,2,"a")
+Type mismatch
+Ok
+PRINT INSTR("a",2)
+Type mismatch
+Ok
+PRINT STRING$("a","b")
+Type mismatch
+Ok
+IF "A" THEN PRINT "t" ELSE PRINT "f"
+Type mismatch
+Ok
+IF "" THEN PRINT "t" ELSE PRINT "f"
+Type mismatch
+Ok
+PRINT "A" AND 1
+Type mismatch
+Ok
+PRINT "A"-1
+Type mismatch
+Ok
+PRINT 1-"A"
+Type mismatch
+Ok
+PRINT "A"="A"+"B"
+ 0 
+Ok
+PRINT "A"=1
+Type mismatch
+Ok
+PRINT 1="A"
+Type mismatch
+Ok
+A%="A"
+Type mismatch
+Ok
+PRINT USING 5;5
+Type mismatch
+Ok
+ON "A" GOTO 10
+Type mismatch
+Ok
+WHILE "A":WEND
+Type mismatch
+Ok
+FOR I="A" TO 5:NEXT
+Type mismatch
+Ok
