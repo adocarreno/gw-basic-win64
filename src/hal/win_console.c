@@ -751,8 +751,8 @@ static int say(const char *s, size_t n, int result) {
     }
     return result;
 }
-static int resource(int id) {               /* the text of gwbasic.rc */
-    HRSRC r = FindResourceW(0, MAKEINTRESOURCEW(id), RT_RCDATA);
+static int resource(int id) {               /* the text of gwbasic.rc: RCDATA, type 10 */
+    HRSRC r = FindResourceW(0, MAKEINTRESOURCEW(id), MAKEINTRESOURCEW(10));
     return r ? say(LockResource(LoadResource(0, r)), SizeofResource(0, r), 0) : 1;
 }
 

@@ -6,6 +6,7 @@
 #include <io.h>
 
 int gw_main(const char *program, bool run, const char *banner) { (void)program; (void)run; (void)banner; return 0; }
+bool port_option(const WCHAR *arg) { (void)arg; return false; }
 static void dump(void) { for (DWORD i = 0; i < n_out; i++) putchar(wbuf[i]); n_out = 0; }
 int main(int argc, char **argv) {
     if (argc < 6) return 1;

@@ -27,6 +27,6 @@ test: build/gwbasic.exe build/sixel_test.exe
 	python -I tests/sixel.py
 build/edit_test.exe: tests/unit/hal_test.c $(filter build/core/%,$(OBJ))
 	$(CC) $(CFLAGS) -Wl,--stack,67108864 -static -o $@ $^
-build/sixel_test.exe: tests/unit/sixel_test.c src/hal/win_console.c
+build/sixel_test.exe: tests/unit/sixel_test.c src/hal/win_console.c src/hal/win.h src/hal/hal.h
 	$(CC) $(CFLAGS) -static -o $@ $< -lgdi32
 .PHONY: test dist
